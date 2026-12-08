@@ -1,6 +1,13 @@
 # WORK-IN-WASTE
 
-Outil web d'évaluation indicative des besoins en emploi par étape de gestion des déchets.
+Outil web Flask d'évaluation indicative des besoins en emploi par étape de gestion des déchets.
+
+## Fonctionnalités
+
+- interface web responsive pour saisir les données annuelles ;
+- calcul des heures nécessaires, des équivalents temps plein et de l'écart ;
+- API JSON `POST /api/evaluate` ;
+- cinq étapes initiales : collecte, tri, recyclage, valorisation et traitement.
 
 ## Installation
 
@@ -16,7 +23,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Ouvrez ensuite `http://127.0.0.1:5000`.
+Ouvrez ensuite <http://127.0.0.1:5000>.
 
 ## API
 
@@ -40,4 +47,4 @@ pytest
 
 ## Précaution
 
-Les coefficients horaires intégrés sont des hypothèses illustratives, à remplacer par des données locales, sectorielles ou statistiquement validées avant toute décision opérationnelle.
+Les coefficients horaires intégrés sont des hypothèses illustratives. Ils doivent être remplacés par des données locales, sectorielles ou validées avant toute décision opérationnelle.

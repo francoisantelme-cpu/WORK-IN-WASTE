@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WORK-IN-WASTE</title>
   <style>
-    :body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; }
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; }
     form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     label { display: grid; gap: .35rem; font-weight: 600; }
     input, select, button { padding: .7rem; font: inherit; }
     button { grid-column: 1 / -1; cursor: pointer; }
     #result { margin-top: 1.5rem; padding: 1rem; border: 1px solid #ccc; border-radius: .5rem; }
+    .error { color: #b00020; }
   </style>
 </head>
 <body>
@@ -39,8 +40,35 @@
   <script>
     const form = document.querySelector('#evaluation-form');
     const result = document.querySelector('#result');
+
     form.addEventListener('submit', async (event) => {
-      event.preventEvent();
+      event.preventDefault();
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch('/api/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+
+        result.hidden = false;
+        result.className = response.ok ? '' : 'error';
+
+        if (!response.ok) {
+          result.textContent = data.error;
+          return;
+        }
+
+        result.textContent = `${data.stage_label} : ${data.required_etp} ETP nécessaires, `
+          + `${data.gap_etp} ETP d'écart par rapport à l'effectif actuel — ${data.recommendation}.`;
+      } catch (error) {
+        result.hidden = false;
+        result.className = 'error';
+        result.textContent = 'Impossible de contacter le service d’évaluation.';
+      }
     });
   </script>
 </body>
